@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rose's Couture — Luxury Bridal, Evening Gowns & Heritage Fashion</title>
+<style>
+  :root {
+    --bg: #faf7f5;
+    --surface: #ffffff;
+    --surface-soft: #f4efec;
+    --ink: #1d1719;
+    --muted: #665b5f;
+    --accent: #5e192d;
+    --accent-soft: #f9ecef;
+    --gold: #c69749;
+    --footer-bg: #161314;
+    --border: #e6dede;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font-family: inherit; }
+
+  .top-banner {
+    background: var(--accent);
+    color: #fff;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 8px 14px;
+    font-weight: 600;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(250, 247, 245, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    font-size: 18px;
+  }
+  .brand-name { font-family: Georgia, serif; font-size: 19px; font-weight: 700; line-height: 1.05; }
+  .brand-sub { font-size: 9px; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
+  .nav-links { display: none; gap: 20px; font-size: 13px; font-weight: 500; }
+  @media (min-width: 860px) { .nav-links { display: flex; } }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Hero Slideshow */
+  .hero-wrap { max-width: 1280px; margin: 18px auto 0; padding: 0 18px; }
+  .hero-slide {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 340px;
+    background: #24191d;
+    color: #fff;
+    display: flex;
+    align-items: flex-end;
+    cursor: pointer;
+  }
+  .hero-slide img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0.72;
+  }
+  .hero-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 28px;
+    background: linear-gradient(to top, rgba(20, 14, 17, 0.88), rgba(20, 14, 17, 0.1));
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .hero-title { font-family: Georgia, serif; font-size: clamp(24px, 4vw, 40px); line-height: 1.15; margin-bottom: 12px; }
+  .hero-dots { display: flex; gap: 7px; margin-top: 12px; }
+  .hero-dot {
+    width: 18px; height: 5px; border-radius: 99px; border: none;
+    background: rgba(255,255,255,0.4); cursor: pointer;
+  }
+  .hero-dot.active { background: var(--gold); width: 28px; }
+
+  /* Editorial & Category Mini-Slideshows */
+  .container { max-width: 1280px; margin: 0 auto; padding: 36px 18px; }
+  .editorial { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+  .editorial-kicker { font-size: 11px; letter-spacing: 0.2em; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+  .editorial h2 { font-family: Georgia, serif; font-size: clamp(24px, 3.5vw, 34px); margin-bottom: 12px; }
+  .editorial p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .editorial-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 36px; }
+  .cat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .cat-card img { width: 100%; height: 210px; object-fit: cover; object-position: top; display: block; }
+  .cat-card-body { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .cat-card-title { font-family: Georgia, serif; font-size: 15px; font-weight: 600; }
+
+  /* Catalog Filter & Grid */
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .section-title { font-family: Georgia, serif; font-size: 26px; }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .product-card:hover { transform: translateY(-2px); }
+  .product-thumb-wrap { position: relative; aspect-ratio: 3 / 4; background: var(--surface-soft); overflow: hidden; }
+  .product-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .badge-pill {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(29, 23, 25, 0.82); color: #fff;
+    font-size: 10px; padding: 4px 9px; border-radius: 999px; font-weight: 600;
+  }
+  .product-body { padding: 12px 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 8px; }
+  .product-cat { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .product-name { font-family: Georgia, serif; font-size: 15px; font-weight: 600; }
+  .product-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+  .rating-text { color: #1b7f4b; font-size: 12px; font-weight: 600; }
+
+  .pagination { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 24px; }
+
+  /* Single Product Detail View */
+  #productDetailView { display: none; padding-bottom: 72px; }
+  .detail-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
+  .detail-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 900px) { .detail-grid { grid-template-columns: 1fr 1.15fr; } }
+  .gallery-box { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: var(--surface-soft); border: 1px solid var(--border); }
+  .gallery-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .gallery-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 38px; height: 38px; border-radius: 50%; border: none;
+    background: rgba(255,255,255,0.92); color: var(--ink);
+    font-size: 20px; font-weight: 700; cursor: pointer; display: grid; place-items: center;
+  }
+  .gallery-arrow.prev { left: 12px; }
+  .gallery-arrow.next { right: 12px; }
+  .gallery-counter {
+    position: absolute; bottom: 12px; right: 12px;
+    background: rgba(20,14,17,0.78); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+  }
+  .thumb-row { display: flex; gap: 10px; margin-top: 12px; }
+  .thumb-btn {
+    width: 66px; height: 84px; border-radius: 10px; overflow: hidden;
+    border: 2px solid transparent; padding: 0; cursor: pointer; background: var(--surface-soft);
+  }
+  .thumb-btn.active { border-color: var(--accent); }
+  .thumb-btn img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  .card-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px; margin-bottom: 14px;
+  }
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .fit-card {
+    border: 1.5px solid var(--border); border-radius: 12px; padding: 12px;
+    text-align: left; background: var(--surface); cursor: pointer;
+  }
+  .fit-card.active { border-color: var(--accent); background: var(--accent-soft); }
+  .measure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .field-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+  .field-input {
+    width: 100%; border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 11px; font-size: 13px; background: var(--bg);
+  }
+  .size-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .size-btn {
+    min-width: 44px; padding: 7px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .size-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .star-rater { display: inline-flex; align-items: center; gap: 4px; }
+  .star-btn { background: none; border: none; cursor: pointer; padding: 2px; display: inline-flex; }
+
+  /* Similar Products Carousel */
+  .similar-wrap { margin-top: 28px; }
+  .similar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .similar-track {
+    display: flex; gap: 14px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 8px;
+  }
+  .similar-card {
+    flex: 0 0 185px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; cursor: pointer;
+  }
+  .similar-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; display: block; }
+  .similar-card-body { padding: 10px; }
+
+  /* Static Fixed Bottom Bar on Single Product Page */
+  .sticky-buy-bar {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+    background: rgba(255, 255, 255, 0.98);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
+  }
+  .sticky-buy-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+
+  /* Chat with Rose Launcher & Modal */
+  .chat-fab {
+    position: fixed; right: 12px; bottom: 12px; z-index: 35;
+    background: var(--accent); color: #fff; border: none; border-radius: 999px;
+    padding: 9px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(94, 25, 45, 0.35);
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .chat-fab.lifted { bottom: 68px; }
+
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 50;
+    background: rgba(18, 12, 15, 0.6); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface); border-radius: 18px; max-width: 480px; width: 100%;
+    max-height: 88vh; overflow-y: auto; padding: 20px; border: 1px solid var(--border);
+  }
+
+  /* Footer */
+  footer {
+    background: var(--footer-bg); color: #f5eff0;
+    padding: 36px 18px 24px; margin-top: 24px;
+  }
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+  }
+  .footer-heading { color: var(--gold); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
+  .footer-links { list-style: none; display: grid; gap: 6px; font-size: 13px; color: #d5c9cd; }
+  .footer-bottom {
+    max-width: 1280px; margin: 24px auto 0; padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: #b6a8ad;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  ATLANTA COUTURE ATELIER • BESPOKE BRIDAL, EVENING GOWNS &amp; AUTHENTIC AFRICAN LUXURY • BOOK PRIVATE FITTING
+</div>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand" onclick="showStorefront()">
+      <div class="brand-badge">R</div>
+      <div>
+        <div class="brand-name">Rose's Couture</div>
+        <div class="brand-sub">Atlanta Atelier</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#catalogSection" onclick="showStorefront(); filterCategory('All')">Collections</a>
+      <a href="#catalogSection" onclick="showStorefront(); filterCategory('Evening Gowns')">Evening Gowns</a>
+      <a href="#catalogSection" onclick="showStorefront(); filterCategory('African Print & Lace')">African Print &amp; Lace</a>
+      <a href="#catalogSection" onclick="showStorefront(); filterCategory('Men's & Women's Wear')">Tailoring</a>
+      <a href="javascript:void(0)" onclick="openBookingModal()">Book Custom Fitting</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="openBookingModal()">Book Fitting</button>
+      <button class="icon-btn" onclick="openBagModal()">Bag (<span id="bagCount">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<!-- STOREFRONT VIEW -->
+<main id="storefrontView">
+  <div class="hero-wrap">
+    <div class="hero-slide" id="heroSlide" onclick="handleHeroClick()">
+      <img id="heroImg" src="" alt="Rose's Couture Featured Collection" referrerpolicy="no-referrer" />
+      <div class="hero-overlay">
+        <span class="hero-tag" id="heroTag">NEW ARRIVAL</span>
+        <h1 class="hero-title" id="heroTitle">Evening &amp; Bridal Couture</h1>
+        <div class="hero-dots" onclick="event.stopPropagation()">
+          <button class="hero-dot active" onclick="setHeroSlide(0)"></button>
+          <button class="hero-dot" onclick="setHeroSlide(1)"></button>
+          <button class="hero-dot" onclick="setHeroSlide(2)"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="editorial">
+      <div class="editorial-kicker">Atlanta Haute Couture &amp; Heritage</div>
+      <h2>Timeless Elegance, Heritage Prints &amp; Bespoke Couture</h2>
+      <p>From red-carpet evening gowns and coral bridal suites to authentic Dutch wax Ankara, sequined lace, and tailored ensembles.</p>
+      <div class="editorial-actions">
+        <button class="btn-primary" onclick="filterCategory('All'); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})">Shop Collections</button>
+        <button class="btn-outline" onclick="openBookingModal()">Book Custom Fitting</button>
+      </div>
+    </section>
+
+    <section class="cat-grid" id="categoryGrid"></section>
+
+    <section id="catalogSection">
+      <div class="section-head">
+        <h2 class="section-title" id="catalogHeading">All Couture Pieces</h2>
+        <span id="catalogCount" style="font-size:13px; color:var(--muted);"></span>
+      </div>
+      <div class="filter-pills" id="categoryPills"></div>
+      <div class="filter-pills" id="subCategoryPills"></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="pagination" id="paginationControls"></div>
+    </section>
+  </div>
+</main>
+
+<!-- SINGLE PRODUCT VIEW -->
+<section id="productDetailView" class="container">
+  <div class="detail-topbar">
+    <button class="icon-btn" onclick="showStorefront()">← Back to Boutique</button>
+    <span id="detailBreadcrumb" style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted);"></span>
+  </div>
+  <div id="productDetailContent"></div>
+  <div id="similarProductsSection" class="similar-wrap"></div>
+</section>
+
+<!-- STATIC FIXED BOTTOM ACTION BAR FOR SINGLE PRODUCT -->
+<div class="sticky-buy-bar" id="stickyBuyBar">
+  <div class="sticky-buy-inner">
+    <div>
+      <div style="font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700;">Total Price</div>
+      <div id="stickyTotalPrice" style="font-family:Georgia, serif; font-size:18px; font-weight:700; color:var(--accent);">$0.00</div>
+    </div>
+    <div style="display:flex; gap:10px; flex:1; max-width:420px; justify-content:flex-end;">
+      <button class="btn-outline" style="flex:1;" onclick="addCurrentProductToBag(false)">Add to Bag</button>
+      <button class="btn-primary" style="flex:1;" onclick="addCurrentProductToBag(true)">Buy Now &amp; Pay</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT WITH ROSE LAUNCHER -->
+<button class="chat-fab" id="chatFab" onclick="openChatModal()">● Chat with Rose</button>
+
+<!-- BOOK CUSTOM FITTING MODAL -->
+<div class="modal-backdrop" id="bookingModalOverlay" onclick="if(event.target===this) closeBookingModal()">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="font-family:Georgia, serif; font-size:20px;">Book a Custom Fitting</h3>
+      <button class="icon-btn" onclick="closeBookingModal()">✕</button>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+      Atlanta Showroom: 3340 Peachtree Rd NE, Suite 420, Buckhead, Atlanta, GA 30326. Please fill out your details below.
+    </p>
+    <form onsubmit="submitBookingForm(event)" style="display:grid; gap:12px;">
+      <div>
+        <label class="field-label">Full Name *</label>
+        <input class="field-input" type="text" required placeholder="e.g. Amara Mensah" />
+      </div>
+      <div>
+        <label class="field-label">Email or Phone *</label>
+        <input class="field-input" type="text" required placeholder="e.g. +1 (404) 555-0194" />
+      </div>
+      <div>
+        <label class="field-label">Fitting Type *</label>
+        <select class="field-input" id="bookingServiceType" onchange="toggleOtherBookingInput()">
+          <option value="Bridal & Evening Gown Fitting">Bridal &amp; Evening Gown Fitting</option>
+          <option value="Custom African Print / Lace Tailoring">Custom African Print / Lace Tailoring</option>
+          <option value="Men's Senator / Agbada / Suit Fitting">Men's Senator / Agbada / Suit Fitting</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div id="bookingOtherWrap" style="display:none;">
+        <label class="field-label">Specify Other Fitting / Location</label>
+        <input class="field-input" type="text" placeholder="e.g. Virtual measurement call or custom event ensemble" />
+      </div>
+      <div>
+        <label class="field-label">Preferred Date *</label>
+        <input class="field-input" type="date" required />
+      </div>
+      <button class="btn-primary" type="submit">Confirm Fitting Request</button>
+    </form>
+    <div id="bookingConfirmation" style="display:none; margin-top:14px; padding:12px; border-radius:12px; background:#ecfdf3; color:#166534; font-size:13px; font-weight:600;"></div>
+  </div>
+</div>
+
+<!-- CHAT WITH ROSE DUAL-CHOICE MODAL -->
+<div class="modal-backdrop" id="chatModalOverlay" onclick="if(event.target===this) closeChatModal()">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="font-family:Georgia, serif; font-size:19px;">Chat with Rose</h3>
+      <button class="icon-btn" onclick="closeChatModal()">✕</button>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">How would you like to connect with Rose's Couture today?</p>
+    <div style="display:grid; gap:10px; margin-bottom:14px;">
+      <button class="btn-primary" style="text-align:left; border-radius:12px; padding:12px 14px;" onclick="selectChatMode('ai')">
+        Chat with Rose AI Assistant — Outfit picks, sizing &amp; yardage
+      </button>
+      <button class="btn-outline" style="text-align:left; border-radius:12px; padding:12px 14px;" onclick="selectChatMode('direct')">
+        Message the Company Directly — Send a custom note to Rose Bobmanuel
+      </button>
+    </div>
+    <div id="chatPanelArea" style="background:var(--surface-soft); border-radius:12px; padding:12px; font-size:13px;">
+      <div id="chatLog" style="max-height:180px; overflow-y:auto; margin-bottom:10px; display:grid; gap:8px;">
+        <div><strong>Rose AI:</strong> Welcome to Rose's Couture! Ask about evening gowns, custom tailoring (+$45), or Atlanta showroom pickup.</div>
+      </div>
+      <form onsubmit="sendChatMessage(event)" style="display:flex; gap:8px;">
+        <input id="chatInput" class="field-input" type="text" required placeholder="Type your message..." />
+        <button class="btn-primary" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- SHOPPING BAG & CHECKOUT MODAL -->
+<div class="modal-backdrop" id="bagModalOverlay" onclick="if(event.target===this) closeBagModal()">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="font-family:Georgia, serif; font-size:20px;">Your Bag &amp; Checkout</h3>
+      <button class="icon-btn" onclick="closeBagModal()">✕</button>
+    </div>
+    <div id="bagItemsList" style="display:grid; gap:10px; margin-bottom:14px; font-size:13px;"></div>
+    <div style="border-top:1px solid var(--border); padding-top:12px; margin-bottom:12px;">
+      <label class="field-label">Delivery or Pickup</label>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <button type="button" class="fit-card active" id="optShipping" onclick="setFulfillment('shipping')">US Shipping ($15.00)</button>
+        <button type="button" class="fit-card" id="optPickup" onclick="setFulfillment('pickup')">Atlanta Pickup (FREE)</button>
+      </div>
+      <div id="pickupScheduler" style="display:none; background:var(--surface-soft); padding:10px; border-radius:12px; margin-bottom:10px;">
+        <label class="field-label">Pickup Date &amp; Preferred Time</label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <input type="date" class="field-input" id="pickupDateInput" onchange="updatePickupSummary()" />
+          <input type="time" class="field-input" id="pickupTimeInput" onchange="updatePickupSummary()" />
+        </div>
+        <div id="pickupSummaryText" style="font-size:12px; color:#166534; font-weight:600; margin-top:6px;"></div>
+      </div>
+      <div id="bagTotals" style="font-size:13px; display:grid; gap:4px;"></div>
+    </div>
+    <button class="btn-primary" style="width:100%;" onclick="completeCheckout()">Place Order</button>
+    <div id="checkoutReceipt" style="display:none; margin-top:12px; padding:12px; border-radius:12px; background:#ecfdf3; color:#166534; font-size:13px; font-weight:600;"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <div class="brand-badge">R</div>
+        <strong style="font-family:Georgia, serif; font-size:18px;">Rose's Couture</strong>
+      </div>
+      <p style="font-size:13px; color:#d5c9cd;">
+        Luxury evening gowns, authentic Dutch wax Ankara, sequined French lace, tailored men's &amp; women's ensembles, and coral bridal jewelry.
+      </p>
+    </div>
+    <div>
+      <div class="footer-heading">Atlanta Atelier &amp; Showroom</div>
+      <ul class="footer-links">
+        <li>3340 Peachtree Rd NE, Suite 420</li>
+        <li>Buckhead, Atlanta, GA 30326</li>
+        <li>Email: concierge@rosescouture.com</li>
+        <li>Hours: Tue – Sat, 10:00 AM – 6:30 PM EST</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Collections</div>
+      <ul class="footer-links">
+        <li><a href="javascript:void(0)" onclick="showStorefront(); filterCategory('Evening Gowns')">Evening Gowns</a></li>
+        <li><a href="javascript:void(0)" onclick="showStorefront(); filterCategory('African Print & Lace')">African Print &amp; Lace</a></li>
+        <li><a href="javascript:void(0)" onclick="showStorefront(); filterCategory('Men's & Women's Wear')">Men's &amp; Women's Wear</a></li>
+        <li><a href="javascript:void(0)" onclick="showStorefront(); filterCategory('Jewelry & Accessories')">Jewelry &amp; Accessories</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Rose's Couture LLC • Buckhead, Atlanta, Georgia. All rights reserved.</span>
+    <span>Handcrafted Couture &amp; Heritage Textiles</span>
+  </div>
+</footer>
+
+<script>
+  const FALLBACK_IMG = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80";
+
+  const HERO_SLIDES = [
+    {
+      tag: "Evening & Bridal Couture",
+      title: "Couture Gowns & Bridal Elegance",
+      category: "Evening Gowns",
+      img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      tag: "Heritage Prints & Lace",
+      title: "Authentic African Print & French Lace",
+      category: "African Print & Lace",
+      img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      tag: "Bespoke Tailoring",
+      title: "Embroidered Agbadas, Senators & Regal Ensembles",
+      category: "Men's & Women's Wear",
+      img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=80"
+    }
+  ];
+
+  const CATEGORIES = [
+    { name: "Evening Gowns", subFilters: ["All"], img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80" },
+    { name: "African Print & Lace", subFilters: ["All", "African Print", "Lace"], img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80" },
+    { name: "Men's & Women's Wear", subFilters: ["All", "Men's", "Women's"], img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80" },
+    { name: "Jewelry & Accessories", subFilters: ["All", "Jewelry", "Accessories"], img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80" }
+  ];
+
+  const PRODUCTS = [
+    { id: 1, name: "Seraphina Beaded Tulle Gown", category: "Evening Gowns", subCategory: "All", price: 430, rating: 4.9, badge: "Bestseller", images: ["https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80"] },
+    { id: 2, name: "Celeste Emerald Velvet Gown", category: "Evening Gowns", subCategory: "All", price: 385, rating: 4.8, badge: "New", images: ["https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80"] },
+    { id: 3, name: "Aurelia Champagne Silk Gown", category: "Evening Gowns", subCategory: "All", price: 460, rating: 4.9, badge: "Atelier Pick", images: ["https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"] },
+    { id: 4, name: "Zuri Royal Ankara Mermaid Set", category: "African Print & Lace", subCategory: "African Print", price: 295, rating: 4.9, badge: "100% Cotton", images: ["https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1610030469983-98e56b69c634?auto=format&fit=crop&w=800&q=80"] },
+    { id: 5, name: "Kente Heritage Wrap Ensemble", category: "African Print & Lace", subCategory: "African Print", price: 260, rating: 4.8, badge: "Handwoven", images: ["https://images.unsplash.com/photo-1610030469983-98e56b69c634?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80"] },
+    { id: 6, name: "Nadia Sequined French Lace Dress", category: "African Print & Lace", subCategory: "Lace", price: 345, rating: 4.9, badge: "Limited", images: ["https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80"] },
+    { id: 7, name: "Oba Embroidered Agbada Set", category: "Men's & Women's Wear", subCategory: "Men's", price: 390, rating: 4.9, badge: "Bespoke", images: ["https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"] },
+    { id: 8, name: "Savile Ivory Tailored Blazer Suit", category: "Men's & Women's Wear", subCategory: "Women's", price: 320, rating: 4.8, badge: "Tailored", images: ["https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80"] },
+    { id: 9, name: "Coral Bridal Statement Collar Set", category: "Jewelry & Accessories", subCategory: "Jewelry", price: 185, rating: 4.9, badge: "Bridal", images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"] },
+    { id: 10, name: "Crimson Structured Couture Bag", category: "Jewelry & Accessories", subCategory: "Accessories", price: 215, rating: 4.8, badge: "New", images: ["https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80"] }
+  ];
+
+  // Expand cleanly to 36 catalog items across the 4 categories
+  const BASE_COUNT = PRODUCTS.length;
+  for (let i = BASE_COUNT; i < 36; i++) {
+    const src = PRODUCTS[i % BASE_COUNT];
+    const suffixes = ["Reserve", "Edition", "Atrium", "Gala", "Heritage", "Royal"];
+    PRODUCTS.push({
+      id: i + 1,
+      name: `${src.name.split(" ").slice(0, 3).join(" ")} ${suffixes[i % suffixes.length]}`,
+      category: src.category,
+      subCategory: src.subCategory,
+      price: src.price + ((i % 5) * 20),
+      rating: src.rating,
+      badge: src.badge,
+      images: [...src.images]
+    });
+  }
+
+  let heroIdx = 0;
+  let activeCategory = "All";
+  let activeSubCategory = "All";
+  let currentPage = 1;
+  const pageSize = 8;
+
+  let currentProduct = null;
+  let activeGalleryIdx = 0;
+  let fitMode = "standard"; // 'standard' or 'custom'
+  let selectedSize = "L";
+  let quantity = 1;
+  let chatMode = "ai";
+  let bag = [];
+  let fulfillmentMode = "shipping";
+
+  function handleImgError(img) {
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = "1";
+    img.src = FALLBACK_IMG;
+  }
+
+  function setHeroSlide(idx) {
+    heroIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+    const s = HERO_SLIDES[heroIdx];
+    const img = document.getElementById("heroImg");
+    img.dataset.fallbackApplied = "";
+    img.src = s.img;
+    img.onerror = () => handleImgError(img);
+    document.getElementById("heroTag").textContent = s.tag;
+    document.getElementById("heroTitle").textContent = s.title;
+    document.querySelectorAll(".hero-dot").forEach((d, i) => d.classList.toggle("active", i === heroIdx));
+  }
+
+  function handleHeroClick() {
+    const targetCat = HERO_SLIDES[heroIdx].category;
+    filterCategory(targetCat);
+    document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function renderCategories() {
+    const grid = document.getElementById("categoryGrid");
+    grid.innerHTML = CATEGORIES.map(c => `
+      <div class="cat-card" onclick="filterCategory('${c.name.replace(/'/g, "\'")}')">
+        <img src="${c.img}" alt="${c.name}" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
+        <div class="cat-card-body">
+          <span class="cat-card-title">${c.name}</span>
+          <span style="font-size:12px; color:var(--accent); font-weight:700;">Explore →</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderFilters() {
+    const allCats = ["All", ...CATEGORIES.map(c => c.name)];
+    document.getElementById("categoryPills").innerHTML = allCats.map(cat => `
+      <button class="pill ${activeCategory === cat ? "active" : ""}" onclick="filterCategory('${cat.replace(/'/g, "\'")}')">${cat}</button>
+    `).join("");
+
+    const catObj = CATEGORIES.find(c => c.name === activeCategory);
+    const subWrap = document.getElementById("subCategoryPills");
+    if (!catObj || catObj.subFilters.length <= 1) {
+      subWrap.innerHTML = "";
+      return;
+    }
+    subWrap.innerHTML = catObj.subFilters.map(sub => `
+      <button class="pill ${activeSubCategory === sub ? "active" : ""}" onclick="filterSubCategory('${sub.replace(/'/g, "\'")}')">${sub}</button>
+    `).join("");
+  }
+
+  function filterCategory(cat) {
+    activeCategory = cat;
+    activeSubCategory = "All";
+    currentPage = 1;
+    document.getElementById("catalogHeading").textContent = cat === "All" ? "All Couture Pieces" : cat;
+    renderFilters();
+    renderCatalog();
+  }
+
+  function filterSubCategory(sub) {
+    activeSubCategory = sub;
+    currentPage = 1;
+    renderFilters();
+    renderCatalog();
+  }
+
+  function getFilteredProducts() {
+    return PRODUCTS.filter(p => {
+      if (activeCategory !== "All" && p.category !== activeCategory) return false;
+      if (activeSubCategory !== "All" && p.subCategory !== activeSubCategory) return false;
+      return true;
+    });
+  }
+
+  function renderCatalog() {
+    const list = getFilteredProducts();
+    const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const slice = list.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+    document.getElementById("catalogCount").textContent = `Showing ${slice.length} of ${list.length} pieces`;
+    document.getElementById("productGrid").innerHTML = slice.map(p => `
+      <article class="product-card" onclick="openProductDetail(${p.id})">
+        <div class="product-thumb-wrap">
+          <img src="${p.images[0]}" alt="${p.name}" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
+          <span class="badge-pill">${p.badge}</span>
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="product-cat">${p.category}</div>
+            <div class="product-name">${p.name}</div>
+          </div>
+          <div class="product-meta">
+            <span>$${p.price.toFixed(2)}</span>
+            <span class="rating-text">★ ${p.rating.toFixed(1)}</span>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    document.getElementById("paginationControls").innerHTML = totalPages > 1
+      ? Array.from({ length: totalPages }, (_, idx) => idx + 1).map(n => `
+          <button class="pill ${n === currentPage ? "active" : ""}" onclick="goPage(${n})">${n}</button>
+        `).join("")
+      : "";
+  }
+
+  function goPage(n) {
+    currentPage = n;
+    renderCatalog();
+    document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function showStorefront() {
+    document.getElementById("productDetailView").style.display = "none";
+    document.getElementById("storefrontView").style.display = "block";
+    document.getElementById("stickyBuyBar").style.display = "none";
+    document.getElementById("chatFab").classList.remove("lifted");
+    window.scrollTo(0, 0);
+  }
+
+  function openProductDetail(productId) {
+    const prod = PRODUCTS.find(x => x.id === productId);
+    if (!prod) return;
+    currentProduct = prod;
+    activeGalleryIdx = 0;
+    fitMode = "standard";
+    selectedSize = "L";
+    quantity = 1;
+
+    document.getElementById("storefrontView").style.display = "none";
+    document.getElementById("productDetailView").style.display = "block";
+    document.getElementById("stickyBuyBar").style.display = "block";
+    document.getElementById("chatFab").classList.add("lifted");
+    document.getElementById("detailBreadcrumb").textContent = prod.category;
+
+    renderDetailView();
+    renderSimilarProducts();
+    window.scrollTo(0, 0);
+  }
+
+  function cycleGallery(delta) {
+    if (!currentProduct) return;
+    const len = currentProduct.images.length;
+    activeGalleryIdx = (activeGalleryIdx + delta + len) % len;
+    renderDetailView();
+  }
+
+  function setGalleryIndex(idx) {
+    activeGalleryIdx = idx;
+    renderDetailView();
+  }
+
+  function setFitMode(mode) {
+    fitMode = mode;
+    renderDetailView();
+  }
+
+  function setSize(sz) {
+    selectedSize = sz;
+    renderDetailView();
+  }
+
+  function changeQty(delta) {
+    quantity = Math.max(1, quantity + delta);
+    renderDetailView();
+  }
+
+  function computeUnitPrice() {
+    if (!currentProduct) return 0;
+    return currentProduct.price + (fitMode === "custom" ? 45 : 0);
+  }
+
+  function rateCurrentProduct(starNum) {
+    if (!currentProduct) return;
+    currentProduct.rating = starNum;
+    renderDetailView();
+  }
+
+  function renderDetailView() {
+    const p = currentProduct;
+    const activeImg = p.images[activeGalleryIdx] || p.images[0];
+    const unitPrice = computeUnitPrice();
+    const totalPrice = unitPrice * quantity;
+    document.getElementById("stickyTotalPrice").textContent = `$${totalPrice.toFixed(2)}`;
+
+    const starsHtml = [1, 2, 3, 4, 5].map(n => {
+      const filled = n <= Math.round(p.rating);
+      return `
+        <button type="button" class="star-btn" aria-label="Rate ${n} stars" onclick="rateCurrentProduct(${n})">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="${filled ? "#c69749" : "none"}" stroke="#c69749" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+      `;
+    }).join("");
+
+    const thumbsHtml = p.images.map((src, i) => `
+      <button type="button" class="thumb-btn ${i === activeGalleryIdx ? "active" : ""}" onclick="setGalleryIndex(${i})">
+        <img src="${src}" alt="View ${i + 1}" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
+      </button>
+    `).join("");
+
+    const customFormHtml = fitMode === "custom" ? `
+      <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11px; font-weight:700; letter-spacing:0.08em;">ENTER YOUR EXACT MEASUREMENTS (INCHES)</span>
+          <span style="font-size:11px; color:var(--accent); text-decoration:underline; cursor:pointer;" onclick="openBookingModal()">Guide</span>
+        </div>
+        <div class="measure-grid">
+          <div>
+            <label class="field-label">BUST (IN) *</label>
+            <input type="text" class="field-input" placeholder="e.g. 36" />
+          </div>
+          <div>
+            <label class="field-label">WAIST (IN) *</label>
+            <input type="text" class="field-input" placeholder="e.g. 28" />
+          </div>
+          <div>
+            <label class="field-label">HIPS (IN) *</label>
+            <input type="text" class="field-input" placeholder="e.g. 40" />
+          </div>
+          <div>
+            <label class="field-label">HOLLOW TO HEM (IN) *</label>
+            <input type="text" class="field-input" placeholder="e.g. 58" />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <input type="text" class="field-input" placeholder="Optional tailoring notes (e.g. sleeve length, event date)" />
+        </div>
+      </div>
+    ` : "";
+
+    document.getElementById("productDetailContent").innerHTML = `
+      <div class="detail-grid">
+        <div>
+          <div class="gallery-box">
+            <img src="${activeImg}" alt="${p.name}" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
+            <button type="button" class="gallery-arrow prev" onclick="cycleGallery(-1)">‹</button>
+            <button type="button" class="gallery-arrow next" onclick="cycleGallery(1)">›</button>
+            <span class="gallery-counter">${activeGalleryIdx + 1} / ${p.images.length}</span>
+          </div>
+          <div class="thumb-row">${thumbsHtml}</div>
+        </div>
+
+        <div>
+          <div class="card-panel">
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); font-weight:700;">${p.category}</div>
+            <h1 style="font-family:Georgia, serif; font-size:28px; margin:4px 0 8px;">${p.name}</h1>
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+              <span style="font-size:22px; font-weight:700; color:var(--accent);">$${unitPrice.toFixed(2)}</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <div class="star-rater">${starsHtml}</div>
+                <span class="rating-text">${Number(p.rating).toFixed(1)} / 5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">1. SELECT FIT OPTION</div>
+            <div class="fit-grid">
+              <button type="button" class="fit-card ${fitMode === "standard" ? "active" : ""}" onclick="setFitMode('standard')">
+                <div style="font-weight:700; font-size:13px;">Standard Ready-to-Ship</div>
+                <div style="font-size:12px; color:var(--muted);">Sizes XS – XXL • $${p.price}</div>
+              </button>
+              <button type="button" class="fit-card ${fitMode === "custom" ? "active" : ""}" onclick="setFitMode('custom')">
+                <div style="font-weight:700; font-size:13px;">Custom Tailored Fit</div>
+                <div style="font-size:12px; color:var(--muted);">Made to your measurements (+$45)</div>
+              </button>
+            </div>
+            ${customFormHtml}
+          </div>
+
+          <div class="card-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">SELECT SIZE</span>
+              <span style="font-size:12px; color:var(--accent); font-weight:600;">Size Guide</span>
+            </div>
+            <div class="size-row">
+              ${["XS", "S", "M", "L", "XL", "XXL"].map(sz => `
+                <button type="button" class="size-btn ${selectedSize === sz ? "active" : ""}" onclick="setSize('${sz}')">${sz}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="card-panel" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <span style="font-size:12px; font-weight:700; text-transform:uppercase;">Quantity</span>
+            <div style="display:inline-flex; align-items:center; gap:12px; border:1px solid var(--border); border-radius:999px; padding:4px 12px;">
+              <button type="button" style="background:none; border:none; font-size:16px; cursor:pointer;" onclick="changeQty(-1)">−</button>
+              <span style="font-weight:700;">${quantity}</span>
+              <button type="button" style="background:none; border:none; font-size:16px; cursor:pointer;" onclick="changeQty(1)">+</button>
+            </div>
+            <span style="font-weight:700; font-size:16px;">$${totalPrice.toFixed(2)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSimilarProducts() {
+    if (!currentProduct) return;
+    const matches = PRODUCTS.filter(x => x.category === currentProduct.category && x.id !== currentProduct.id).slice(0, 8);
+    document.getElementById("similarProductsSection").innerHTML = `
+      <div class="similar-header">
+        <div>
+          <h3 style="font-family:Georgia, serif; font-size:20px;">Similar Products</h3>
+          <div style="font-size:12px; color:var(--muted);">More in ${currentProduct.category}</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="icon-btn" onclick="scrollSimilar(-240)">‹</button>
+          <button type="button" class="icon-btn" onclick="scrollSimilar(240)">›</button>
+        </div>
+      </div>
+      <div class="similar-track" id="similarTrack">
+        ${matches.map(m => `
+          <div class="similar-card" onclick="openProductDetail(${m.id})">
+            <img src="${m.images[0]}" alt="${m.name}" referrerpolicy="no-referrer" onerror="handleImgError(this)" />
+            <div class="similar-card-body">
+              <div style="font-family:Georgia, serif; font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${m.name}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:12px;">
+                <strong>$${m.price.toFixed(0)}</strong>
+                <span style="color:var(--accent); font-weight:700;">View →</span>
+              </div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function scrollSimilar(offset) {
+    const track = document.getElementById("similarTrack");
+    if (track) track.scrollLeft += offset;
+  }
+
+  function addCurrentProductToBag(openCheckoutAfter) {
+    if (!currentProduct) return;
+    bag.push({
+      id: currentProduct.id,
+      name: currentProduct.name,
+      fit: fitMode === "custom" ? "Custom Tailored (+$45)" : `Standard (${selectedSize})`,
+      unitPrice: computeUnitPrice(),
+      qty: quantity
+    });
+    updateBagBadge();
+    if (openCheckoutAfter) {
+      openBagModal();
+    } else {
+      alert(`${currentProduct.name} added to your bag.`);
+    }
+  }
+
+  function updateBagBadge() {
+    const totalQty = bag.reduce((acc, item) => acc + item.qty, 0);
+    document.getElementById("bagCount").textContent = totalQty;
+  }
+
+  function openBagModal() {
+    document.getElementById("checkoutReceipt").style.display = "none";
+    renderBagContents();
+    document.getElementById("bagModalOverlay").classList.add("open");
+  }
+
+  function closeBagModal() {
+    document.getElementById("bagModalOverlay").classList.remove("open");
+  }
+
+  function setFulfillment(mode) {
+    fulfillmentMode = mode;
+    document.getElementById("optShipping").classList.toggle("active", mode === "shipping");
+    document.getElementById("optPickup").classList.toggle("active", mode === "pickup");
+    document.getElementById("pickupScheduler").style.display = mode === "pickup" ? "block" : "none";
+    renderBagContents();
+  }
+
+  function updatePickupSummary() {
+    const d = document.getElementById("pickupDateInput").value;
+    const t = document.getElementById("pickupTimeInput").value;
+    const el = document.getElementById("pickupSummaryText");
+    el.textContent = (d && t) ? `Scheduled Pickup: ${d} at ${t} — Buckhead Atlanta Showroom` : "";
+  }
+
+  function renderBagContents() {
+    const listEl = document.getElementById("bagItemsList");
+    if (bag.length === 0) {
+      listEl.innerHTML = `<div style="color:var(--muted);">Your bag is currently empty.</div>`;
+    } else {
+      listEl.innerHTML = bag.map((item, i) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--surface-soft); padding:8px 10px; border-radius:10px;">
+          <div>
+            <strong>${item.name}</strong> <span style="color:var(--muted);">(${item.fit} × ${item.qty})</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong>$${(item.unitPrice * item.qty).toFixed(2)}</strong>
+            <button type="button" style="background:none; border:none; color:var(--accent); cursor:pointer; font-weight:700;" onclick="removeBagItem(${i})">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    const subtotal = bag.reduce((s, x) => s + x.unitPrice * x.qty, 0);
+    const deliveryFee = bag.length === 0 ? 0 : (fulfillmentMode === "shipping" ? 15 : 0);
+    const tax = subtotal * 0.0825;
+    const total = subtotal + deliveryFee + tax;
+
+    document.getElementById("bagTotals").innerHTML = `
+      <div style="display:flex; justify-content:space-between;"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+      <div style="display:flex; justify-content:space-between;"><span>Delivery</span><span>${fulfillmentMode === "pickup" ? "FREE (Atlanta Pickup)" : `$${deliveryFee.toFixed(2)}`}</span></div>
+      <div style="display:flex; justify-content:space-between;"><span>Est. Tax (8.25%)</span><span>$${tax.toFixed(2)}</span></div>
+      <div style="display:flex; justify-content:space-between; font-weight:700; font-size:15px; color:var(--accent); margin-top:4px;"><span>Total Due</span><span>$${total.toFixed(2)}</span></div>
+    `;
+  }
+
+  function removeBagItem(idx) {
+    bag.splice(idx, 1);
+    updateBagBadge();
+    renderBagContents();
+  }
+
+  function completeCheckout() {
+    if (bag.length === 0) return;
+    const receipt = document.getElementById("checkoutReceipt");
+    receipt.style.display = "block";
+    receipt.textContent = fulfillmentMode === "pickup"
+      ? "Order confirmed for Buckhead Atlanta Showroom pickup! An itemized receipt has been prepared."
+      : "Order confirmed for US Shipping! An itemized receipt has been prepared.";
+    bag = [];
+    updateBagBadge();
+  }
+
+  // Booking Modal
+  function openBookingModal() {
+    document.getElementById("bookingConfirmation").style.display = "none";
+    document.getElementById("bookingModalOverlay").classList.add("open");
+  }
+  function closeBookingModal() {
+    document.getElementById("bookingModalOverlay").classList.remove("open");
+  }
+  function toggleOtherBookingInput() {
+    const val = document.getElementById("bookingServiceType").value;
+    document.getElementById("bookingOtherWrap").style.display = val === "Other" ? "block" : "none";
+  }
+  function submitBookingForm(e) {
+    e.preventDefault();
+    const box = document.getElementById("bookingConfirmation");
+    box.style.display = "block";
+    box.textContent = "Your custom fitting request has been recorded for Rose's Couture (Buckhead, Atlanta).";
+  }
+
+  // Chat Modal
+  function openChatModal() {
+    document.getElementById("chatModalOverlay").classList.add("open");
+  }
+  function closeChatModal() {
+    document.getElementById("chatModalOverlay").classList.remove("open");
+  }
+  function selectChatMode(mode) {
+    chatMode = mode;
+    const log = document.getElementById("chatLog");
+    if (mode === "direct") {
+      log.innerHTML += `<div><strong>Direct Company Note:</strong> Your message will go directly to Rose's Couture concierge team.</div>`;
+    } else {
+      log.innerHTML += `<div><strong>Rose AI:</strong> Ask me about custom measurements (+$45), evening gowns, or showroom appointments.</div>`;
+    }
+    log.scrollTop = log.scrollHeight;
+  }
+  function sendChatMessage(e) {
+    e.preventDefault();
+    const input = document.getElementById("chatInput");
+    const text = input.value.trim();
+    if (!text) return;
+    const log = document.getElementById("chatLog");
+    log.innerHTML += `<div><strong>You:</strong> ${text}</div>`;
+    if (chatMode === "direct") {
+      log.innerHTML += `<div><strong>Rose's Couture Team:</strong> Thank you for your direct message. Our Atlanta atelier concierge will follow up shortly.</div>`;
+    } else {
+      log.innerHTML += `<div><strong>Rose AI:</strong> Every piece can be ordered in standard sizes XS–XXL or Custom Tailored Fit (+$45) with optional pickup at 3340 Peachtree Rd NE, Atlanta.</div>`;
+    }
+    input.value = "";
+    log.scrollTop = log.scrollHeight;
+  }
+
+  // Initialize Storefront
+  setHeroSlide(0);
+  renderCategories();
+  renderFilters();
+  renderCatalog();
+  setInterval(() => {
+    if (document.getElementById("storefrontView").style.display !== "none") {
+      setHeroSlide(heroIdx + 1);
+    }
+  }, 6000);
+</script>
+</body>
+</html>
